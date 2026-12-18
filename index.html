@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfBusiness &amp; Oxyzo SME Radar — Live Credit Stress, Working-Capital &amp; Valuation Comps (Dec 2026)</title>
+  <meta name="description" content="Live scraped Q4 2026 CRISIL rating rationales (3,500 listings) + Screener.in FY26 working-capital & valuation comps across OfBusiness's 5 operating verticals and Oxyzo's SME borrower universe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">LIVE PUBLIC-DATA RADAR</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-entity">OfBusiness &amp; Oxyzo SME Universe</span>
+      </div>
+      <nav class="tabs-nav" id="tabs-nav" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="tab-btn active" data-tab="pulse" role="tab" aria-selected="true">Executive Pulse</button>
+        <button type="button" class="tab-btn" data-tab="watchlist" role="tab" aria-selected="false">Oxyzo Stress Watchlist <span class="tab-count mono" id="badge-stress">—</span></button>
+        <button type="button" class="tab-btn" data-tab="comps" role="tab" aria-selected="false">Working-Capital &amp; Comps <span class="tab-count mono" id="badge-comps">—</span></button>
+        <button type="button" class="tab-btn" data-tab="geo" role="tab" aria-selected="false">State Risk &amp; INC Opacity</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Data Provenance Bar -->
+    <div class="provenance-bar">
+      <div class="prov-left">
+        <span class="pill-live mono" id="prov-date">Snapshot: December 18, 2026</span>
+        <span class="prov-text" id="prov-summary">Loading live scraped CRISIL &amp; Screener.in datasets…</span>
+      </div>
+      <div class="prov-right mono">Zero synthetic data · Every row 1-click verifiable</div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">EXTERNAL INTELLIGENCE FOR ASISH MOHAPATRA &amp; RUCHI KALRA</div>
+      <h1>OfBusiness &amp; Oxyzo SME Credit &amp; Valuation Radar</h1>
+      <p class="hero-lead">
+        Two live public datasets scraped in December 2026 for OfBusiness’s exact operating verticals and Oxyzo’s ₹10,706 Cr SME lending universe:
+        <strong>(1) 3,500 Q4 2026 CRISIL rating actions</strong> with deep-parsed financials on <strong>downgraded, defaulted, and stressed SMEs</strong>, paired with
+        <strong>(2) live FY24–FY26 Debtor Days, Cash Conversion Cycles, EBITDA margins, and Dec 2026 P/E multiples</strong> across listed Indian vertical peers &amp; EPC customer barometers on Screener.in.
+      </p>
+    </section>
+
+    <!-- Dynamic Executive Verdict -->
+    <section class="verdict-banner" id="verdict-banner" aria-live="polite">
+      <div class="verdict-badge">LIVE SIGNAL</div>
+      <p id="verdict-text">Computing live signals from scraped CRISIL &amp; Screener.in filings…</p>
+    </section>
+
+    <!-- 4 Global KPI Cards -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">CRISIL Q4 Credit Tape</div>
+        <div class="kpi-value mono" id="kpi-tape">—</div>
+        <div class="kpi-sub" id="kpi-tape-sub">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Issuer Not Cooperating (INC)</div>
+        <div class="kpi-value mono amber" id="kpi-inc">—</div>
+        <div class="kpi-sub" id="kpi-inc-sub">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Stressed Bank Debt Tracked</div>
+        <div class="kpi-value mono neg" id="kpi-debt">—</div>
+        <div class="kpi-sub" id="kpi-debt-sub">—</div>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <div class="kpi-label">Public Multiple Spread (Live P/E)</div>
+        <div class="kpi-value mono pos" id="kpi-multiple">—</div>
+        <div class="kpi-sub" id="kpi-multiple-sub">—</div>
+      </article>
+    </section>
+
+    <!-- TAB 1: EXECUTIVE PULSE -->
+    <section class="tab-panel active" id="panel-pulse">
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Weekly CRISIL Credit Tape (Nov–Dec 2026, n = 3,500)</h3>
+            <p class="card-sub">Live count of Upgrades vs. Downgrades / Negative Outlooks / Defaults alongside INC opacity actions</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="weeklyTapeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Top Verbatim Credit Stress Drivers (Deep-Scraped Downgrades)</h3>
+            <p class="card-sub">Automatically extracted from CRISIL downgrade &amp; default rationales across operating SMEs</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="stressDriversChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Benchmark Summary Table -->
+      <div class="card table-card" style="margin-top:16px;">
+        <div class="card-head card-head-pad">
+          <div>
+            <h3>OfBusiness Vertical Benchmark: Public Margin, Valuation Multiple &amp; Customer Working-Capital Pulse</h3>
+            <p class="card-sub">Live Dec 2026 medians from Screener.in paired with Q4 2026 CRISIL INC &amp; Downgrade counts per vertical</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>OfBusiness Vertical / Peer Group</th>
+                <th class="num">Listed Peers</th>
+                <th class="num">Med. FY26 OPM</th>
+                <th class="num">Med. P/E (Dec ’26)</th>
+                <th class="num">Debtor Days (FY24 → FY26)</th>
+                <th class="num">Med. CCC (FY26)</th>
+                <th class="num">CRISIL INC (Q4 ’26)</th>
+                <th>Strategic Read for OfBusiness / Oxyzo</th>
+              </tr>
+            </thead>
+            <tbody id="pulse-vertical-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Featured High-Risk Counterparties Preview -->
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head card-head-flex">
+          <div>
+            <h3>Highest-Exposure Q4 2026 CRISIL Downgrades &amp; Defaults (Click Any Row for Full Rationale)</h3>
+            <p class="card-sub">Top stressed non-financial operating companies ranked by rated bank facilities (₹ Cr)</p>
+          </div>
+          <button type="button" class="btn-outline" id="btn-view-all-stress">Open Full Watchlist →</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company &amp; Date</th>
+                <th>Vertical · State</th>
+                <th>Action &amp; Rating</th>
+                <th class="num">FY26 Rev (₹ Cr)</th>
+                <th class="num">Bank Debt Rated</th>
+                <th>Verbatim Stress Drivers</th>
+              </tr>
+            </thead>
+            <tbody id="pulse-top-stress-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OXYZO STRESS WATCHLIST -->
+    <section class="tab-panel" id="panel-watchlist">
+      <div class="card filter-card">
+        <div class="filters-row">
+          <div class="filter-field">
+            <label for="f-search">Search Company / Rationale</label>
+            <input type="search" id="f-search" placeholder="e.g. Solar, Steel, Infra, debtor, liquidity…" />
+          </div>
+          <div class="filter-field">
+            <label for="f-vertical">Vertical</label>
+            <select id="f-vertical"><option value="ALL">All Verticals</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="f-action">Rating Action</label>
+            <select id="f-action">
+              <option value="ALL">All Stress Actions</option>
+              <option value="Default">Default (CRISIL D)</option>
+              <option value="Downgraded">Downgraded</option>
+              <option value="Negative Outlook">Negative Outlook</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-state">State</label>
+            <select id="f-state"><option value="ALL">All States</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="f-driver">Stress Driver</label>
+            <select id="f-driver"><option value="ALL">All Drivers</option></select>
+          </div>
+        </div>
+        <div class="filter-meta">
+          <span id="watchlist-count-label" class="mono">Showing 0 companies</span>
+          <button type="button" class="btn-text" id="btn-clear-filters">Reset Filters</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="data-table table-fixed-watchlist">
+            <colgroup>
+              <col style="width:24%" />
+              <col style="width:15%" />
+              <col style="width:13%" />
+              <col style="width:9%" />
+              <col style="width:10%" />
+              <col style="width:21%" />
+              <col style="width:8%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Company &amp; Rating Date</th>
+                <th>Vertical · State</th>
+                <th>Action · Rating</th>
+                <th class="num">FY26 Rev</th>
+                <th class="num">Bank Debt</th>
+                <th>Extracted Stress Triggers</th>
+                <th class="num">Filing</th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORKING-CAPITAL & VALUATION COMPS -->
+    <section class="tab-panel" id="panel-comps">
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Customer Working-Capital Pulse: Median Debtor Days (FY24 vs. FY26)</h3>
+            <p class="card-sub">Live Screener.in data across listed Indian peers — flags where receivable cycles are lengthening</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="debtorDaysChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Pre-IPO Re-Rating Lens: Live Dec 2026 Median P/E vs. FY26 OPM (%)</h3>
+            <p class="card-sub">Why OfBusiness’s Fashion (₹2,828 Cr) &amp; Specialty Manufacturing shift commands a higher multiple than distribution</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="valuationChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card filter-card" style="margin-top:16px;">
+        <div class="filters-row filters-row-3">
+          <div class="filter-field">
+            <label for="c-vertical">Filter by Vertical</label>
+            <select id="c-vertical"><option value="ALL">All Listed Verticals &amp; NBFC Comps</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="c-sort">Sort Companies By</label>
+            <select id="c-sort">
+              <option value="debtor_desc">Debtor Days FY26 (Highest Risk First)</option>
+              <option value="debtor_delta">2-Yr Debtor Stretch (FY24 → FY26 Δ)</option>
+              <option value="pe_desc">Live P/E Multiple (Highest First)</option>
+              <option value="opm_desc">FY26 Operating Margin % (Highest First)</option>
+              <option value="mcap_desc">Market Cap (₹ Cr)</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="c-search">Search Ticker / Company</label>
+            <input type="search" id="c-search" placeholder="e.g. GOKEX, NCC, AVTNPL, Steel…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company (Ticker)</th>
+                <th>Vertical</th>
+                <th class="num">Mkt Cap</th>
+                <th class="num">Live P/E</th>
+                <th class="num">FY26 Sales</th>
+                <th class="num">FY26 OPM</th>
+                <th class="num">ROCE</th>
+                <th class="num">Debtor Days (FY24→26)</th>
+                <th class="num">CCC (FY26)</th>
+                <th class="num">Source</th>
+              </tr>
+            </thead>
+            <tbody id="comps-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Healthy Unlisted CRISIL Targets Highlight -->
+      <div class="card" style="margin-top:16px;" id="mna-highlight-card">
+        <div class="card-head">
+          <h3>Sample Healthy Unlisted Manufacturers Surfaced from Q4 2026 CRISIL Rationales</h3>
+          <p class="card-sub">Profitable, non-downgraded unlisted Indian manufacturers (₹100–1,500 Cr) with direct CRISIL links</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unlisted Manufacturer</th>
+                <th>Vertical · State</th>
+                <th>Rating &amp; Action</th>
+                <th class="num">FY26 Rev</th>
+                <th class="num">OPM / PAT %</th>
+                <th class="num">Fit Score</th>
+                <th>Bolt-On Synergy Signals</th>
+              </tr>
+            </thead>
+            <tbody id="mna-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATE RISK & INC OPACITY -->
+    <section class="tab-panel" id="panel-geo">
+      <div class="chart-grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>State-Wise Stressed Bank Debt &amp; Downgrade Count (Q4 2026)</h3>
+            <p class="card-sub">Total rated bank facilities (₹ Cr) across deep-scraped CRISIL downgrades &amp; defaults by state</p>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="stateRiskChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>CRISIL “Issuer Not Cooperating (INC)” Surge Across OfBusiness Verticals</h3>
+            <p class="card-sub">Out of 3,500 Nov–Dec 2026 actions, 1,898 (54.2%) are INC — showing where SME financial opacity concentrates</p>
+          </div>
+          <div class="chart-wrap chart-wrap-tall">
+            <canvas id="incVerticalChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head">
+          <h3>Methodology, Live Data Sources &amp; Reproducibility</h3>
+          <p class="card-sub">Every figure on this page is computed live from two scraped JSON snapshots with zero synthetic data.</p>
+        </div>
+        <div class="method-grid">
+          <div class="method-box">
+            <h4>1. CRISIL Ratings Live Q4 2026 Tape &amp; Rationale Parser</h4>
+            <p>Pulled the latest <strong>3,500 CRISIL rating actions</strong> (<code class="mono">Nov 04 – Dec 17, 2026</code>) via <a href="https://www.crisilratings.com/en/home/our-business/ratings/rating-rationale.html" target="_blank" rel="noopener noreferrer">CRISIL Ratings Rating Rationales</a>, filtering out banks/NBFCs/trusts/REITs to isolate operating SMEs. Deep-parsed full HTML rationales to extract audited/provisional Key Financial Indicators (Operating Income, PAT, PAT Margin, Adjusted Debt/Networth, Interest Coverage), Total Bank Loan Facilities Rated, GCA/Debtor Days, Bank Limit Utilisation %, and verbatim stress rationales. State attribution parses strictly from the entity’s <em>About the Company</em> text (stripping CRISIL’s Mumbai dateline).</p>
+          </div>
+          <div class="method-box">
+            <h4>2. Screener.in Listed Vertical &amp; Customer Barometer</h4>
+            <p>Politely scraped live consolidated financial statements and Dec 2026 market multiples from <a href="https://www.screener.in/" target="_blank" rel="noopener noreferrer">Screener.in</a> across OfBusiness’s 5 operating verticals (Apparel &amp; Textiles, Food &amp; Agro Processing, Chemicals &amp; Polymers, Metals &amp; Steel, Infra &amp; EPC Contractors) plus Oxyzo NBFC peers. Tracks FY24 → FY26 Debtor Days, Cash Conversion Cycle, Operating Margin %, ROCE %, and live P/E &amp; P/B multiples. Every company links directly to its live Screener.in page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Diligence Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="diligence-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-eyebrow" id="d-eyebrow">CRISIL DILIGENCE SHEET</div>
+        <h2 id="d-title">Company Name</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div>
+          <strong>Lakshay Papneja</strong> ·
+          <a class="footer-link" href="mailto:thefinancialnerds@gmail.com">thefinancialnerds@gmail.com</a> ·
+          <a class="footer-link" href="https://lakshaypapneja.me" target="_blank" rel="noopener noreferrer">lakshaypapneja.me</a>
+        </div>
+        <div class="footer-disclaimer">Built independently from live public CRISIL Ratings &amp; Screener.in data — not affiliated with or endorsed by OFB Tech Ltd. (OfBusiness) or Oxyzo Financial Services.</div>
+      </div>
+      <span class="mono footer-meta" id="footer-meta">Scraped Dec 18, 2026 · Zero synthetic data</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
