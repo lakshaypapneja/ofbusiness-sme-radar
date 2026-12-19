@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .venv/
 data/crisil_tape.json
+data/sme_radar.json

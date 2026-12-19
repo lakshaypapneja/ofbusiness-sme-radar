@@ -1,0 +1,1459 @@
+{
+  "meta": {
+    "scraped_at": "December 18, 2026",
+    "tape_count": 3500,
+    "date_from": "Nov 04, 2026",
+    "date_to": "Dec 17, 2026",
+    "inc_count": 1898,
+    "inc_pct": 54.2,
+    "deep_parsed_count": 65,
+    "stressed_count": 58,
+    "non_stressed_deep_parsed": 7,
+    "total_stressed_debt_cr": 10682.4,
+    "deep_parsed_definition": "From the 3,500-action CRISIL listing tape (Nov 4 \u2013 Dec 17, 2026), we downloaded and parsed the full HTML rating rationale documents for 65 non-financial operating companies (extracting structured Key Financial Indicators, rated bank facilities, debt/equity, working-capital days, and stress drivers). All stress distributions rest on those 65 deep-parsed rationales: 58 stressed (38 Downgraded, 19 Negative Outlook, 1 Default) plus 7 non-stressed.",
+    "privacy_note": "CRISIL's rating actions reflect the broader Indian SME market and are NOT Oxyzo's private borrower book, which is not disclosed at borrower level. All individual SME names are omitted; only aggregate distributions are published.",
+    "source_url": "https://www.crisilratings.com/en/home/our-business/ratings/rating-rationale.html"
+  },
+  "macro_tape": {
+    "action_counts": {
+      "Downgraded": 43,
+      "Other": 656,
+      "Reaffirmed": 541,
+      "Assigned": 166,
+      "INC": 1898,
+      "Withdrawn": 45,
+      "Upgraded": 129,
+      "Negative Outlook": 21,
+      "Default": 1
+    },
+    "inc_by_vertical": {
+      "Infra & EPC Contractors": 22,
+      "Food & Agro Processing": 105,
+      "Apparel & Textiles": 21,
+      "Metals & Steel": 35,
+      "Chemicals & Polymers": 14
+    },
+    "weekly_trend": [
+      {
+        "week": "2026-11-02",
+        "upgraded": 10,
+        "downgraded": 1,
+        "default": 0,
+        "inc": 136,
+        "reaffirmed": 63,
+        "total": 241
+      },
+      {
+        "week": "2026-11-09",
+        "upgraded": 5,
+        "downgraded": 1,
+        "default": 0,
+        "inc": 94,
+        "reaffirmed": 34,
+        "total": 177
+      },
+      {
+        "week": "2026-11-16",
+        "upgraded": 22,
+        "downgraded": 4,
+        "default": 1,
+        "inc": 414,
+        "reaffirmed": 80,
+        "total": 625
+      },
+      {
+        "week": "2026-11-23",
+        "upgraded": 28,
+        "downgraded": 8,
+        "default": 0,
+        "inc": 532,
+        "reaffirmed": 74,
+        "total": 986
+      },
+      {
+        "week": "2026-11-30",
+        "upgraded": 32,
+        "downgraded": 11,
+        "default": 0,
+        "inc": 433,
+        "reaffirmed": 107,
+        "total": 718
+      },
+      {
+        "week": "2026-12-07",
+        "upgraded": 15,
+        "downgraded": 7,
+        "default": 0,
+        "inc": 153,
+        "reaffirmed": 104,
+        "total": 403
+      },
+      {
+        "week": "2026-12-14",
+        "upgraded": 17,
+        "downgraded": 11,
+        "default": 0,
+        "inc": 136,
+        "reaffirmed": 79,
+        "total": 350
+      }
+    ]
+  },
+  "distributions": {
+    "by_vertical": [
+      {
+        "label": "Other Industrial",
+        "count": 26,
+        "pct": 44.8,
+        "default": 0,
+        "downgraded": 17,
+        "negative_outlook": 9,
+        "total_debt_cr": 5050.0,
+        "median_rev_cr": 110.2,
+        "median_pat_margin_pct": 1.0,
+        "median_de": 1.4
+      },
+      {
+        "label": "Metals & Steel",
+        "count": 10,
+        "pct": 17.2,
+        "default": 0,
+        "downgraded": 7,
+        "negative_outlook": 3,
+        "total_debt_cr": 1975.5,
+        "median_rev_cr": 328.5,
+        "median_pat_margin_pct": 1.7,
+        "median_de": 1.0
+      },
+      {
+        "label": "Infra & EPC Contractors",
+        "count": 9,
+        "pct": 15.5,
+        "default": 1,
+        "downgraded": 4,
+        "negative_outlook": 4,
+        "total_debt_cr": 741.3,
+        "median_rev_cr": 33.0,
+        "median_pat_margin_pct": 7.8,
+        "median_de": 1.4
+      },
+      {
+        "label": "Chemicals & Polymers",
+        "count": 6,
+        "pct": 10.3,
+        "default": 0,
+        "downgraded": 3,
+        "negative_outlook": 3,
+        "total_debt_cr": 2517.1,
+        "median_rev_cr": 301.1,
+        "median_pat_margin_pct": 2.0,
+        "median_de": 0.3
+      },
+      {
+        "label": "Apparel & Textiles",
+        "count": 4,
+        "pct": 6.9,
+        "default": 0,
+        "downgraded": 4,
+        "negative_outlook": 0,
+        "total_debt_cr": 159.5,
+        "median_rev_cr": 98.5,
+        "median_pat_margin_pct": 2.5,
+        "median_de": 1.3
+      },
+      {
+        "label": "Food & Agro Processing",
+        "count": 3,
+        "pct": 5.2,
+        "default": 0,
+        "downgraded": 3,
+        "negative_outlook": 0,
+        "total_debt_cr": 239.0,
+        "median_rev_cr": 134.1,
+        "median_pat_margin_pct": 0.4,
+        "median_de": 3.7
+      }
+    ],
+    "by_facility_band": [
+      {
+        "label": "< \u20b925 Cr",
+        "count": 11,
+        "pct": 19.0,
+        "default": 0,
+        "downgraded": 6,
+        "negative_outlook": 5,
+        "total_debt_cr": 124.7,
+        "median_rev_cr": 31.8,
+        "median_pat_margin_pct": 0.4,
+        "median_de": 1.1
+      },
+      {
+        "label": "\u20b925\u2013100 Cr",
+        "count": 24,
+        "pct": 41.4,
+        "default": 1,
+        "downgraded": 19,
+        "negative_outlook": 4,
+        "total_debt_cr": 1216.7,
+        "median_rev_cr": 97.8,
+        "median_pat_margin_pct": 2.2,
+        "median_de": 1.5
+      },
+      {
+        "label": "\u20b9100\u2013500 Cr",
+        "count": 19,
+        "pct": 32.8,
+        "default": 0,
+        "downgraded": 11,
+        "negative_outlook": 8,
+        "total_debt_cr": 3801.3,
+        "median_rev_cr": 340.0,
+        "median_pat_margin_pct": 1.0,
+        "median_de": 1.0
+      },
+      {
+        "label": "> \u20b9500 Cr",
+        "count": 4,
+        "pct": 6.9,
+        "default": 0,
+        "downgraded": 2,
+        "negative_outlook": 2,
+        "total_debt_cr": 5539.7,
+        "median_rev_cr": 1578.5,
+        "median_pat_margin_pct": 0.3,
+        "median_de": 1.2
+      }
+    ],
+    "by_revenue_band": [
+      {
+        "label": "< \u20b950 Cr",
+        "count": 14,
+        "pct": 24.1,
+        "default": 0,
+        "downgraded": 6,
+        "negative_outlook": 8,
+        "total_debt_cr": 675.1,
+        "median_rev_cr": 9.7,
+        "median_pat_margin_pct": 2.3,
+        "median_de": 1.3
+      },
+      {
+        "label": "\u20b950\u2013200 Cr",
+        "count": 22,
+        "pct": 37.9,
+        "default": 1,
+        "downgraded": 19,
+        "negative_outlook": 2,
+        "total_debt_cr": 1449.3,
+        "median_rev_cr": 105.2,
+        "median_pat_margin_pct": 1.0,
+        "median_de": 1.1
+      },
+      {
+        "label": "\u20b9200\u2013500 Cr",
+        "count": 10,
+        "pct": 17.2,
+        "default": 0,
+        "downgraded": 9,
+        "negative_outlook": 1,
+        "total_debt_cr": 971.9,
+        "median_rev_cr": 344.1,
+        "median_pat_margin_pct": 1.1,
+        "median_de": 2.9
+      },
+      {
+        "label": "> \u20b9500 Cr",
+        "count": 12,
+        "pct": 20.7,
+        "default": 0,
+        "downgraded": 4,
+        "negative_outlook": 8,
+        "total_debt_cr": 7586.1,
+        "median_rev_cr": 1484.6,
+        "median_pat_margin_pct": 1.6,
+        "median_de": 1.1
+      }
+    ],
+    "by_rating_bucket": [
+      {
+        "label": "BBB",
+        "count": 22,
+        "pct": 37.9,
+        "default": 0,
+        "downgraded": 11,
+        "negative_outlook": 11,
+        "total_debt_cr": 5646.4,
+        "median_rev_cr": 195.4,
+        "median_pat_margin_pct": 0.5,
+        "median_de": 1.1
+      },
+      {
+        "label": "BB",
+        "count": 22,
+        "pct": 37.9,
+        "default": 0,
+        "downgraded": 22,
+        "negative_outlook": 0,
+        "total_debt_cr": 1622.9,
+        "median_rev_cr": 105.2,
+        "median_pat_margin_pct": 1.7,
+        "median_de": 1.4
+      },
+      {
+        "label": "B / C",
+        "count": 5,
+        "pct": 8.6,
+        "default": 0,
+        "downgraded": 5,
+        "negative_outlook": 0,
+        "total_debt_cr": 177.5,
+        "median_rev_cr": 89.3,
+        "median_pat_margin_pct": 0.7,
+        "median_de": 3.9
+      },
+      {
+        "label": "D (Default)",
+        "count": 1,
+        "pct": 1.7,
+        "default": 1,
+        "downgraded": 0,
+        "negative_outlook": 0,
+        "total_debt_cr": 32.5,
+        "median_rev_cr": 52.7,
+        "median_pat_margin_pct": 4.8,
+        "median_de": 1.4
+      },
+      {
+        "label": "Other",
+        "count": 0,
+        "pct": 0.0,
+        "default": 0,
+        "downgraded": 0,
+        "negative_outlook": 0,
+        "total_debt_cr": 0,
+        "median_rev_cr": null,
+        "median_pat_margin_pct": null,
+        "median_de": null
+      }
+    ],
+    "by_state": [
+      {
+        "label": "Maharashtra",
+        "count": 10,
+        "pct": 23.3,
+        "default": 0,
+        "downgraded": 6,
+        "negative_outlook": 4,
+        "total_debt_cr": 2941.6,
+        "median_rev_cr": 152.8,
+        "median_pat_margin_pct": 0.9,
+        "median_de": 0.8
+      },
+      {
+        "label": "Delhi / NCR",
+        "count": 7,
+        "pct": 16.3,
+        "default": 0,
+        "downgraded": 5,
+        "negative_outlook": 2,
+        "total_debt_cr": 3501.8,
+        "median_rev_cr": 439.3,
+        "median_pat_margin_pct": 1.4,
+        "median_de": 1.1
+      },
+      {
+        "label": "West Bengal",
+        "count": 5,
+        "pct": 11.6,
+        "default": 0,
+        "downgraded": 2,
+        "negative_outlook": 3,
+        "total_debt_cr": 958.9,
+        "median_rev_cr": 860.0,
+        "median_pat_margin_pct": 2.1,
+        "median_de": 0.8
+      },
+      {
+        "label": "Gujarat",
+        "count": 5,
+        "pct": 11.6,
+        "default": 0,
+        "downgraded": 5,
+        "negative_outlook": 0,
+        "total_debt_cr": 230.5,
+        "median_rev_cr": 109.5,
+        "median_pat_margin_pct": 3.1,
+        "median_de": 3.4
+      },
+      {
+        "label": "Chhattisgarh",
+        "count": 4,
+        "pct": 9.3,
+        "default": 0,
+        "downgraded": 0,
+        "negative_outlook": 4,
+        "total_debt_cr": 39.2,
+        "median_rev_cr": 2.1,
+        "median_pat_margin_pct": -15.4,
+        "median_de": 1.4
+      },
+      {
+        "label": "Tamil Nadu",
+        "count": 3,
+        "pct": 7.0,
+        "default": 1,
+        "downgraded": 2,
+        "negative_outlook": 0,
+        "total_debt_cr": 181.0,
+        "median_rev_cr": 124.7,
+        "median_pat_margin_pct": 4.8,
+        "median_de": 2.6
+      },
+      {
+        "label": "Karnataka",
+        "count": 3,
+        "pct": 7.0,
+        "default": 0,
+        "downgraded": 3,
+        "negative_outlook": 0,
+        "total_debt_cr": 166.0,
+        "median_rev_cr": 94.3,
+        "median_pat_margin_pct": 0.4,
+        "median_de": 3.7
+      },
+      {
+        "label": "Telangana",
+        "count": 2,
+        "pct": 4.7,
+        "default": 0,
+        "downgraded": 2,
+        "negative_outlook": 0,
+        "total_debt_cr": 68.0,
+        "median_rev_cr": 47.0,
+        "median_pat_margin_pct": 2.2,
+        "median_de": 0.2
+      },
+      {
+        "label": "Madhya Pradesh",
+        "count": 1,
+        "pct": 2.3,
+        "default": 0,
+        "downgraded": 0,
+        "negative_outlook": 1,
+        "total_debt_cr": 183.9,
+        "median_rev_cr": 1594.2,
+        "median_pat_margin_pct": -0.8,
+        "median_de": 2.7
+      },
+      {
+        "label": "Assam / Northeast",
+        "count": 1,
+        "pct": 2.3,
+        "default": 0,
+        "downgraded": 1,
+        "negative_outlook": 0,
+        "total_debt_cr": 70.0,
+        "median_rev_cr": 4.6,
+        "median_pat_margin_pct": -122.0,
+        "median_de": 0.4
+      },
+      {
+        "label": "Odisha",
+        "count": 1,
+        "pct": 2.3,
+        "default": 0,
+        "downgraded": 1,
+        "negative_outlook": 0,
+        "total_debt_cr": 45.0,
+        "median_rev_cr": 72.8,
+        "median_pat_margin_pct": 3.5,
+        "median_de": 1.4
+      },
+      {
+        "label": "Rajasthan",
+        "count": 1,
+        "pct": 2.3,
+        "default": 0,
+        "downgraded": 0,
+        "negative_outlook": 1,
+        "total_debt_cr": 38.1,
+        "median_rev_cr": 375.0,
+        "median_pat_margin_pct": 3.9,
+        "median_de": 0.0
+      }
+    ],
+    "by_driver": [
+      {
+        "driver": "Margin / Commodity Price Squeeze",
+        "count": 37,
+        "pct": 63.8
+      },
+      {
+        "driver": "Order / Tender Execution Delay",
+        "count": 34,
+        "pct": 58.6
+      },
+      {
+        "driver": "Working Capital / Debtor Stretch",
+        "count": 22,
+        "pct": 37.9
+      },
+      {
+        "driver": "High Leverage / Debt-Funded Capex",
+        "count": 18,
+        "pct": 31.0
+      },
+      {
+        "driver": "High Bank Limit Utilisation / Liquidity",
+        "count": 15,
+        "pct": 25.9
+      },
+      {
+        "driver": "Default / Delay in Debt Servicing",
+        "count": 1,
+        "pct": 1.7
+      }
+    ]
+  },
+  "anonymized_stress_records": [
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Tamil Nadu",
+      "action": "Default",
+      "rating_bucket": "D (Default)",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 32.5,
+      "rev_cr": 52.7,
+      "pat_margin_pct": 4.79,
+      "debt_equity": 1.44,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Order / Tender Execution Delay",
+        "Default / Delay in Debt Servicing"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Delhi / NCR",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "> \u20b9500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 2240.0,
+      "rev_cr": 3943.0,
+      "pat_margin_pct": 7.6,
+      "debt_equity": 1.2,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "> \u20b9500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 600.0,
+      "rev_cr": 1782.0,
+      "pat_margin_pct": 0.38,
+      "debt_equity": 1.42,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 347.0,
+      "rev_cr": 340.0,
+      "pat_margin_pct": -1.9,
+      "debt_equity": 3.18,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Delhi / NCR",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 250.0,
+      "rev_cr": 4573.0,
+      "pat_margin_pct": 7.8,
+      "debt_equity": 0.7,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "West Bengal",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 180.0,
+      "rev_cr": 946.6,
+      "pat_margin_pct": 2.1,
+      "debt_equity": 0.31,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 160.0,
+      "rev_cr": 55.0,
+      "pat_margin_pct": -15.7,
+      "debt_equity": 0.02,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 158.0,
+      "rev_cr": 108.0,
+      "pat_margin_pct": 0.99,
+      "debt_equity": 1.37,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 152.1,
+      "rev_cr": 1.4,
+      "pat_margin_pct": 95.4,
+      "debt_equity": 0.0,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Tamil Nadu",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 123.0,
+      "rev_cr": 227.9,
+      "pat_margin_pct": 0.38,
+      "debt_equity": 2.57,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Food & Agro Processing",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 121.0,
+      "rev_cr": 134.1,
+      "pat_margin_pct": 0.85,
+      "debt_equity": 1.59,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Delhi / NCR",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 100.0,
+      "rev_cr": 439.3,
+      "pat_margin_pct": 1.13,
+      "debt_equity": 4.42,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "West Bengal",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 100.0,
+      "rev_cr": 112.5,
+      "pat_margin_pct": -5.72,
+      "debt_equity": 0.78,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 100.0,
+      "rev_cr": 136.6,
+      "pat_margin_pct": 2.03,
+      "debt_equity": 0.0,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 85.0,
+      "rev_cr": 317.0,
+      "pat_margin_pct": 2.45,
+      "debt_equity": 3.91,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch"
+      ]
+    },
+    {
+      "vertical": "Apparel & Textiles",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 85.0,
+      "rev_cr": 348.3,
+      "pat_margin_pct": 2.6,
+      "debt_equity": 2.1,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Karnataka",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 81.0,
+      "rev_cr": 94.3,
+      "pat_margin_pct": 1.05,
+      "debt_equity": 0.01,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Gujarat",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 72.0,
+      "rev_cr": 102.4,
+      "pat_margin_pct": 4.6,
+      "debt_equity": 3.6,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Assam / Northeast",
+      "action": "Downgraded",
+      "rating_bucket": "B / C",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 70.0,
+      "rev_cr": 4.6,
+      "pat_margin_pct": -122.0,
+      "debt_equity": 0.43,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Food & Agro Processing",
+      "state": "Karnataka",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 60.0,
+      "rev_cr": 305.0,
+      "pat_margin_pct": 0.36,
+      "debt_equity": 3.68,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Delhi / NCR",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 58.8,
+      "rev_cr": 101.4,
+      "pat_margin_pct": 2.04,
+      "debt_equity": 2.69,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Food & Agro Processing",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "B / C",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 58.0,
+      "rev_cr": 89.3,
+      "pat_margin_pct": -13.0,
+      "debt_equity": 5.43,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Gujarat",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 57.5,
+      "rev_cr": 109.5,
+      "pat_margin_pct": 0.9,
+      "debt_equity": 0.18,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Gujarat",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 50.0,
+      "rev_cr": 463.4,
+      "pat_margin_pct": -1.33,
+      "debt_equity": 3.4,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Odisha",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 45.0,
+      "rev_cr": 72.8,
+      "pat_margin_pct": 3.51,
+      "debt_equity": 1.4,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Gujarat",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 45.0,
+      "rev_cr": 480.2,
+      "pat_margin_pct": 3.66,
+      "debt_equity": 0.01,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 38.8,
+      "rev_cr": 227.1,
+      "pat_margin_pct": 1.02,
+      "debt_equity": 0.2,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Apparel & Textiles",
+      "state": "Delhi / NCR",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 38.0,
+      "rev_cr": 72.3,
+      "pat_margin_pct": 1.43,
+      "debt_equity": 0.59,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Telangana",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 37.5,
+      "rev_cr": 47.0,
+      "pat_margin_pct": 2.17,
+      "debt_equity": 0.21,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "B / C",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 33.5,
+      "rev_cr": 118.0,
+      "pat_margin_pct": 1.16,
+      "debt_equity": 3.87,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Telangana",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 30.5,
+      "rev_cr": 47.0,
+      "pat_margin_pct": 2.17,
+      "debt_equity": 0.21,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Apparel & Textiles",
+      "state": "Tamil Nadu",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 25.5,
+      "rev_cr": 124.7,
+      "pat_margin_pct": 4.9,
+      "debt_equity": 16.21,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Karnataka",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 25.0,
+      "rev_cr": 88.7,
+      "pat_margin_pct": -8.64,
+      "debt_equity": 3.82,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 17.0,
+      "rev_cr": 100.7,
+      "pat_margin_pct": 1.01,
+      "debt_equity": 1.11,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 16.0,
+      "rev_cr": 171.4,
+      "pat_margin_pct": 5.1,
+      "debt_equity": 0.18,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 15.0,
+      "rev_cr": 163.8,
+      "pat_margin_pct": 0.33,
+      "debt_equity": 0.02,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Apparel & Textiles",
+      "state": "Pan-India / Unspecified",
+      "action": "Downgraded",
+      "rating_bucket": "BB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 11.0,
+      "rev_cr": 31.8,
+      "pat_margin_pct": 2.4,
+      "debt_equity": 0.1,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "Maharashtra",
+      "action": "Downgraded",
+      "rating_bucket": "B / C",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 10.0,
+      "rev_cr": 116.7,
+      "pat_margin_pct": 0.69,
+      "debt_equity": 1.01,
+      "stress_tags": [
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Gujarat",
+      "action": "Downgraded",
+      "rating_bucket": "B / C",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 6.0,
+      "rev_cr": 26.5,
+      "pat_margin_pct": 3.08,
+      "debt_equity": 11.69,
+      "stress_tags": [
+        "Working Capital / Debtor Stretch",
+        "High Bank Limit Utilisation / Liquidity",
+        "Margin / Commodity Price Squeeze",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Maharashtra",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "> \u20b9500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 2099.7,
+      "rev_cr": 1375.0,
+      "pat_margin_pct": -5.8,
+      "debt_equity": 0.4,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Delhi / NCR",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "> \u20b9500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 600.0,
+      "rev_cr": 1262.4,
+      "pat_margin_pct": 0.32,
+      "debt_equity": 1.15,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "West Bengal",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 337.4,
+      "rev_cr": 860.0,
+      "pat_margin_pct": 2.7,
+      "debt_equity": 1.0,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "West Bengal",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 331.0,
+      "rev_cr": 860.0,
+      "pat_margin_pct": 2.7,
+      "debt_equity": 1.0,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Pan-India / Unspecified",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 325.0,
+      "rev_cr": 1906.5,
+      "pat_margin_pct": 1.01,
+      "debt_equity": 2.49,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Maharashtra",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 264.6,
+      "rev_cr": 1594.2,
+      "pat_margin_pct": -0.8,
+      "debt_equity": 2.7,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Delhi / NCR",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 215.0,
+      "rev_cr": 69.9,
+      "pat_margin_pct": 0.57,
+      "debt_equity": 0.41,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Madhya Pradesh",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 183.9,
+      "rev_cr": 1594.2,
+      "pat_margin_pct": -0.8,
+      "debt_equity": 2.7,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Pan-India / Unspecified",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 178.8,
+      "rev_cr": 33.0,
+      "pat_margin_pct": 20.71,
+      "debt_equity": 3.33,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Maharashtra",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b9100\u2013500 Cr",
+      "rev_band": "> \u20b9500 Cr",
+      "bank_facilities_cr": 174.5,
+      "rev_cr": 609.7,
+      "pat_margin_pct": 3.92,
+      "debt_equity": 0.6,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Pan-India / Unspecified",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 58.5,
+      "rev_cr": 8.8,
+      "pat_margin_pct": 38.36,
+      "debt_equity": 2.51,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Pan-India / Unspecified",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 51.5,
+      "rev_cr": 11.2,
+      "pat_margin_pct": 27.24,
+      "debt_equity": 1.49,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Infra & EPC Contractors",
+      "state": "Maharashtra",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 40.0,
+      "rev_cr": 10.5,
+      "pat_margin_pct": 31.66,
+      "debt_equity": 0.97,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Chemicals & Polymers",
+      "state": "Rajasthan",
+      "action": "Negative Outlook",
+      "rating_bucket": "A",
+      "facility_band": "\u20b925\u2013100 Cr",
+      "rev_band": "\u20b9200\u2013500 Cr",
+      "bank_facilities_cr": 38.1,
+      "rev_cr": 375.0,
+      "pat_margin_pct": 3.94,
+      "debt_equity": 0.02,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Chhattisgarh",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 11.9,
+      "rev_cr": 2.4,
+      "pat_margin_pct": -15.4,
+      "debt_equity": 1.39,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Chhattisgarh",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 10.7,
+      "rev_cr": 2.6,
+      "pat_margin_pct": -15.5,
+      "debt_equity": 1.27,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Metals & Steel",
+      "state": "West Bengal",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "\u20b950\u2013200 Cr",
+      "bank_facilities_cr": 10.5,
+      "rev_cr": 140.0,
+      "pat_margin_pct": 0.4,
+      "debt_equity": 0.0,
+      "stress_tags": [
+        "Margin / Commodity Price Squeeze",
+        "Order / Tender Execution Delay",
+        "High Leverage / Debt-Funded Capex"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Chhattisgarh",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 9.3,
+      "rev_cr": 1.9,
+      "pat_margin_pct": -8.4,
+      "debt_equity": 1.44,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    },
+    {
+      "vertical": "Other Industrial",
+      "state": "Chhattisgarh",
+      "action": "Negative Outlook",
+      "rating_bucket": "BBB",
+      "facility_band": "< \u20b925 Cr",
+      "rev_band": "< \u20b950 Cr",
+      "bank_facilities_cr": 7.3,
+      "rev_cr": 1.4,
+      "pat_margin_pct": -66.3,
+      "debt_equity": 3.11,
+      "stress_tags": [
+        "Order / Tender Execution Delay"
+      ]
+    }
+  ]
+}
