@@ -43,7 +43,7 @@
       <div class="hero-eyebrow">INDEPENDENT PUBLIC-DATA STUDY · SCREENER.IN LISTED PEERS (n = 32) + CRISIL Q4 2026 TAPE (n = 3,500)</div>
       <h1>Listed Infra/EPC Debtor Days Stretched +32.5 Days in FY26 — While 54.2% of CRISIL’s Surveillance Tape Sits Stale (INC)</h1>
       <p class="hero-lead">
-        Across all 6 major NSE/BSE-listed Indian <strong>Infra &amp; EPC contractors</strong> on Screener.in, <strong>every single company stretched Debtor Days between FY24 and FY26</strong> — pushing the sector median from <strong>52.5 days to 85.0 days (+32.5d)</strong> (KNR 56→109d, PSP 50→108d, PNC 69→103d). Over the same Q4 2026 window (Nov 4 – Dec 17, 2026), <strong>1,898 of 3,500 public CRISIL rating actions (54.2%)</strong> in India’s <strong>rated mid-market and SME</strong> universe were marked <strong>Issuer Not Cooperating (INC)</strong> — meaning the issuer stopped cooperating with ongoing surveillance so its last published rating is stale, rather than necessarily uncreditworthy.
+        Across <strong>all 6 of 6 tracked NSE/BSE-listed Indian Infra &amp; EPC peers (complete coverage of the vertical’s listed peer set on Screener.in)</strong>, every single company stretched Debtor Days between FY24 and FY26 — pushing the sector median from <strong>52.5 days to 85.0 days (+32.5d)</strong> (KNR 56→109d, PSP 50→108d, PNC 69→103d). In a <strong>separate public population</strong> of <strong>3,500 CRISIL rating actions</strong> over Q4 2026 (Nov 4 – Dec 17, 2026) across India’s <strong>rated mid-market and SME</strong> universe, <strong>1,898 actions (54.2%)</strong> were marked <strong>Issuer Not Cooperating (INC)</strong> — meaning the issuer stopped cooperating with ongoing surveillance so its last published rating is stale, rather than necessarily uncreditworthy.
       </p>
     </section>
 
@@ -58,7 +58,7 @@
       <strong>Scope, INC Mechanism &amp; Sampling Guardrail:</strong>
       (1) <strong>Market-wide public actions, not a private book:</strong> All CRISIL figures reflect public rating actions across India’s <strong>rated mid-market and SME</strong> universe (largest stressed records exceed ₹500 Cr revenue, median ~₹1,485 Cr in the &gt;₹500 Cr band) and do <strong>not</strong> represent Oxyzo’s or any other NBFC’s private borrower book. No individual unlisted company is named anywhere on this page.
       (2) <strong>What INC means:</strong> <em>Issuer Not Cooperating</em> means the issuer stopped sharing financial updates with CRISIL for surveillance, leaving the last published rating <strong>stale</strong> — not proof of uncreditworthiness, but a surveillance gap requiring fresh primary underwriting.
-      (3) <strong>Selection filter (not a distress rate):</strong> From the 3,500-action CRISIL tape, we specifically deep-parsed the <strong>65 rationales that flagged stress</strong> (downloading and parsing their full HTML financial tables), of which <strong>58 were non-financial operating companies</strong> (38 Downgraded, 19 Negative Outlook, 1 Default; 7 excluded). Because we filtered for stress-flagged rationales first, 58 of 65 is a <strong>targeted sample, not a market-wide distress rate</strong>.
+      (3) <strong>Selection filter &amp; separate populations:</strong> The <strong>+32.5d debtor-day stretch</strong> comes from the 6 NSE/BSE-listed Infra/EPC companies on Screener.in, whereas the CRISIL INC and stress counts come from a <strong>separate population</strong> of public CRISIL-rated issuers. From the 3,500-action CRISIL tape, we specifically deep-parsed the <strong>65 rationales that flagged stress</strong> (downloading and parsing their full HTML financial tables), of which <strong>58 were non-financial operating companies</strong> (38 Downgraded, 19 Negative Outlook, 1 Default; 7 excluded). Because we filtered for stress-flagged rationales first, 58 of 65 is a <strong>targeted sample, not a market-wide distress rate</strong>.
     </section>
 
     <!-- 4 Global KPI Cards (FIX 1: EPC Debtor Days #1; FIX 3: Targeted filter n=58, no misleading "58 of 65" rate) -->
@@ -66,7 +66,7 @@
       <article class="kpi-card kpi-highlight">
         <div class="kpi-label">Listed EPC Debtor Days (FY24 → FY26)</div>
         <div class="kpi-value mono neg" id="kpi-epc">52.5d → 85.0d</div>
-        <div class="kpi-sub" id="kpi-epc-sub">+32.5d median stretch across all 6 listed Indian Infra/EPC peers</div>
+        <div class="kpi-sub" id="kpi-epc-sub">+32.5d median stretch across all 6 of 6 tracked listed Infra/EPC peers (100% of peer set · Screener.in)</div>
       </article>
       <article class="kpi-card">
         <div class="kpi-label">Stale Surveillance Share (CRISIL INC)</div>
@@ -100,8 +100,8 @@
 
         <div class="card">
           <div class="card-head">
-            <h3>Where Surveillance Goes Stale: CRISIL INC Actions by Industrial Vertical</h3>
-            <p class="card-sub">Sector-identified INC actions inside the 1,898-issuer Q4 2026 INC cohort (Nov 4 – Dec 17, 2026)</p>
+            <h3>CRISIL INC Actions by Vertical (197 of 1,898 Name-Classified)</h3>
+            <p class="card-sub">Only 197 of 1,898 Q4 INC issuers (10.4%) matched a vertical keyword by name; 1,701 are unclassified, so this ranking applies only to the 197 classified issuers</p>
           </div>
           <div class="chart-wrap">
             <canvas id="incVerticalChart"></canvas>
@@ -113,8 +113,8 @@
       <div class="card table-card" style="margin-top:16px;">
         <div class="card-head card-head-pad">
           <div>
-            <h3>Industrial Vertical Benchmark: Debtor-Day Stretch, Listed Margin, Valuation Multiple &amp; INC Surveillance</h3>
-            <p class="card-sub">Combines live Dec 2026 Screener.in medians (32 NSE/BSE-listed peers) with Q4 2026 CRISIL INC counts (n = 3,500 tape)</p>
+            <h3>Industrial Vertical Benchmark: Listed Debtor Days &amp; Multiples vs. Name-Classified CRISIL INC</h3>
+            <p class="card-sub">Two separate public populations shown side by side: 32 NSE/BSE-listed peers (Screener.in) and 197 of 1,898 name-classified Q4 2026 CRISIL INC issuers (1,701 unclassified)</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -127,7 +127,7 @@
                 <th class="num">Med. P/E (Dec ’26)</th>
                 <th class="num">Debtor Days (FY24 → FY26)</th>
                 <th class="num">Med. CCC (FY26)</th>
-                <th class="num">CRISIL INC (Q4 ’26)</th>
+                <th class="num">CRISIL INC (197/1,898)</th>
                 <th>Lending &amp; Sector Takeaway</th>
               </tr>
             </thead>
@@ -312,7 +312,7 @@
         <div class="card">
           <div class="card-head">
             <h3>Listed Sector Working-Capital Pulse: Median Debtor Days (FY24 vs. FY26)</h3>
-            <p class="card-sub">32 NSE/BSE-listed Indian sector comparables from Screener.in — every listed Infra/EPC peer stretched receivables in FY26</p>
+            <p class="card-sub">32 NSE/BSE-listed Indian sector comparables from Screener.in — all 6 of 6 tracked Infra/EPC peers (complete listed peer set) stretched receivables in FY26</p>
           </div>
           <div class="chart-wrap">
             <canvas id="debtorDaysChart"></canvas>

@@ -26,11 +26,11 @@ const median = (arr) => {
 };
 
 const VERTICAL_READ = {
-  "Infra & EPC Contractors": "Sharpest working-capital stretch: all 6 listed peers widened Debtor Days (median 52.5d → 85.0d, +32.5d).",
+  "Infra & EPC Contractors": "Complete listed peer set (6 of 6 on Screener.in) widened Debtor Days (52.5d → 85.0d, +32.5d); CRISIL stress counts track a separate issuer population.",
   "Apparel & Textiles": "Highest public P/E multiple (41.6x); stable receivable cycles across listed exporters.",
-  "Food & Agro Processing": "Highest CRISIL INC count (105 Q4 actions with stale surveillance) alongside long 171-day cash conversion cycles.",
+  "Food & Agro Processing": "105 of the 197 name-classified INC actions (1,701 unclassified) alongside long 171-day cash conversion cycles.",
   "Chemicals & Polymers": "High-margin specialty producers (13% OPM) trade at ~24.4x P/E with 67-day debtor cycles.",
-  "Metals & Steel": "35 Q4 CRISIL INC actions & 10 stress-flagged operating firms; listed integrated mills trade at 25.6x P/E.",
+  "Metals & Steel": "35 of the 197 name-classified INC actions & 10 stress-flagged operating firms (CRISIL); listed integrated mills trade at 25.6x P/E.",
   "NBFC Comps (Oxyzo)": "Public mid-market/SME lenders trade at 24.0x median P/E / 2.7x P/B — primary underwriting matters when ratings go stale.",
 };
 
@@ -49,17 +49,18 @@ function renderTopMetrics() {
   document.getElementById("prov-summary").textContent =
     `${SCREENER.companies.length} NSE/BSE listed comps · ${m.tape_count.toLocaleString("en-IN")} CRISIL actions (${m.date_from} – ${m.date_to}) · ${m.stressed_count} operating firms from ${m.deep_parsed_count} stress-flagged rationales parsed`;
 
-  // KPI #1: Listed EPC Debtor Days Stretch (Lead Finding!)
+  // KPI #1: Listed EPC Debtor Days Stretch (Lead Finding — 6 of 6 complete listed peer set!)
   if (epc) {
     document.getElementById("kpi-epc").textContent = `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d`;
     document.getElementById("kpi-epc-sub").textContent =
-      `+${(epc.median_debtor_fy26 - epc.median_debtor_fy24).toFixed(1)}d median stretch across all ${epc.count} listed Indian Infra/EPC peers`;
+      `+${(epc.median_debtor_fy26 - epc.median_debtor_fy24).toFixed(1)}d median stretch across all ${epc.count} of ${epc.count} tracked listed Infra/EPC peers (100% of peer set · Screener.in)`;
   }
 
   // KPI #2: INC Stale Surveillance Share
+  const incClassified = Object.values(DIST.macro_tape.inc_by_vertical || {}).reduce((a, b) => a + b, 0);
   document.getElementById("kpi-inc").textContent = `${m.inc_pct}%`;
   document.getElementById("kpi-inc-sub").textContent =
-    `${m.inc_count.toLocaleString("en-IN")} of ${m.tape_count.toLocaleString("en-IN")} actions: issuer stopped cooperating; last rating stale (Food/Agro: ${DIST.macro_tape.inc_by_vertical["Food & Agro Processing"] || 0}, Metals: ${DIST.macro_tape.inc_by_vertical["Metals & Steel"] || 0})`;
+    `${m.inc_count.toLocaleString("en-IN")} of ${m.tape_count.toLocaleString("en-IN")} actions: issuer stopped cooperating; last rating stale (${incClassified} name-classified by vertical, ${(m.inc_count - incClassified).toLocaleString("en-IN")} unclassified)`;
 
   // KPI #3: Targeted Stress-Flagged Sample (never imply 58/65 is a distress rate!)
   document.getElementById("kpi-sample").textContent = `n = ${m.stressed_count}`;
@@ -74,9 +75,9 @@ function renderTopMetrics() {
   }
 
   document.getElementById("verdict-text").innerHTML = `
-    <strong>Lead Signal — Working-Capital Stretch Meets Stale Credit Surveillance:</strong>
-    Across all 6 major NSE/BSE-listed Indian <strong>Infra &amp; EPC contractors</strong>, <strong>every single company stretched Debtor Days in FY26</strong> (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "52.5d → 85.0d"}</strong>, <strong>+32.5 days</strong>), compressing listed EPC valuations to <strong>${epc ? epc.median_pe + "x" : "9.4x"} P/E</strong> vs. <strong>${apparel ? apparel.median_pe + "x" : "41.6x"} P/E</strong> for Apparel Exporters.
-    Simultaneously, across <strong>${m.tape_count.toLocaleString("en-IN")} public CRISIL rating actions</strong> in India’s rated mid-market and SME universe, <strong>${m.inc_count.toLocaleString("en-IN")} (${m.inc_pct}%)</strong> carry <em>Issuer Not Cooperating (INC)</em> tags — meaning the issuer stopped sharing financial updates for surveillance so the last published rating is stale, forcing lenders to rely on primary cash-flow underwriting rather than agency ratings.
+    <strong>Lead Signal — Working-Capital Stretch Meets Stale Credit Surveillance (Two Separate Public Populations):</strong>
+    On <strong>Screener.in</strong>, <strong>all 6 of 6 tracked NSE/BSE-listed Indian Infra &amp; EPC peers (complete coverage of the vertical’s listed peer set)</strong> stretched Debtor Days in FY26 (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "52.5d → 85.0d"}</strong>, <strong>+32.5 days</strong>), compressing listed EPC valuations to <strong>${epc ? epc.median_pe + "x" : "9.4x"} P/E</strong> vs. <strong>${apparel ? apparel.median_pe + "x" : "41.6x"} P/E</strong> for Apparel Exporters.
+    Separately, across <strong>${m.tape_count.toLocaleString("en-IN")} public CRISIL rating actions</strong> in India’s rated mid-market and SME universe (a distinct issuer population), <strong>${m.inc_count.toLocaleString("en-IN")} (${m.inc_pct}%)</strong> carry <em>Issuer Not Cooperating (INC)</em> tags — meaning the issuer stopped sharing financial updates for surveillance so the last published rating is stale, forcing lenders to rely on primary cash-flow underwriting rather than agency ratings.
   `;
 }
 
@@ -104,20 +105,28 @@ function renderPulseTab() {
     },
   });
 
-  // Chart 2: INC by Industrial Vertical
+  // Chart 2: INC by Industrial Vertical (explicitly 197 of 1,898 name-classified; 1,701 unclassified)
   const incEntries = Object.entries(DIST.macro_tape.inc_by_vertical || {}).sort((a, b) => b[1] - a[1]);
+  const incClassifiedTot = incEntries.reduce((a, e) => a + e[1], 0);
   if (CHARTS.incVert) CHARTS.incVert.destroy();
   CHARTS.incVert = new Chart(document.getElementById("incVerticalChart").getContext("2d"), {
     type: "bar",
     data: {
       labels: incEntries.map((e) => e[0]),
-      datasets: [{ label: "CRISIL INC Actions (Q4 2026)", data: incEntries.map((e) => e[1]), backgroundColor: "#d97706", borderRadius: 4 }],
+      datasets: [{ label: `Name-Classified INC (${incClassifiedTot} of ${DIST.meta.inc_count.toLocaleString("en-IN")})`, data: incEntries.map((e) => e[1]), backgroundColor: "#d97706", borderRadius: 4 }],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       indexAxis: "y",
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `${c.raw} issuers (within ${incClassifiedTot} of ${DIST.meta.inc_count.toLocaleString("en-IN")} name-classified INC; ${(DIST.meta.inc_count - incClassifiedTot).toLocaleString("en-IN")} unclassified)`,
+          },
+        },
+      },
       scales: {
         x: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } } },
         y: { grid: { display: false }, ticks: { font: { size: 11.5 } } },
