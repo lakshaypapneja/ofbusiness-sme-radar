@@ -1,6 +1,6 @@
-/* India SME Credit Opacity & Sector Working-Capital Radar
-   100% live-scraped CRISIL Q4 2026 tape (anonymized distributions only; zero SME names)
-   + Screener.in NSE/BSE-listed sector comparables (Dec 18, 2026). */
+/* India Rated Mid-Market & SME Working-Capital & Credit Surveillance Radar
+   100% live-scraped Screener.in NSE/BSE-listed sector comparables (Dec 18, 2026)
+   + CRISIL Q4 2026 tape (anonymized distributions only; zero unlisted company names). */
 
 let DIST = null;
 let SCREENER = null;
@@ -26,20 +26,16 @@ const median = (arr) => {
 };
 
 const VERTICAL_READ = {
+  "Infra & EPC Contractors": "Sharpest working-capital stretch: all 6 listed peers widened Debtor Days (median 52.5d → 85.0d, +32.5d).",
   "Apparel & Textiles": "Highest public P/E multiple (41.6x); stable receivable cycles across listed exporters.",
-  "Food & Agro Processing": "Highest CRISIL INC opacity (105 Q4 actions) alongside long 171-day cash conversion cycles.",
+  "Food & Agro Processing": "Highest CRISIL INC count (105 Q4 actions with stale surveillance) alongside long 171-day cash conversion cycles.",
   "Chemicals & Polymers": "High-margin specialty producers (13% OPM) trade at ~24.4x P/E with 67-day debtor cycles.",
-  "Metals & Steel": "35 Q4 CRISIL INC actions & 10 deep-parsed stressed issuers; listed integrated mills trade at 25.6x P/E.",
-  "Infra & EPC Contractors": "Sharpest working-capital stretch: all 6 listed peers widened Debtor Days (median 52.5d → 85.0d).",
-  "NBFC Comps (Oxyzo)": "Public SME lenders trade at 24.0x median P/E / 2.7x P/B — underwriting discipline in opaque SME segments drives multiples.",
+  "Metals & Steel": "35 Q4 CRISIL INC actions & 10 stress-flagged operating firms; listed integrated mills trade at 25.6x P/E.",
+  "NBFC Comps (Oxyzo)": "Public mid-market/SME lenders trade at 24.0x median P/E / 2.7x P/B — primary underwriting matters when ratings go stale.",
 };
 
 function renderTopMetrics() {
   const m = DIST.meta;
-  const acts = DIST.macro_tape.action_counts;
-  const upg = acts.Upgraded || 0;
-  const stressTape = (acts.Downgraded || 0) + (acts.Default || 0) + (acts["Negative Outlook"] || 0);
-
   const scSummary = SCREENER.vertical_summary;
   const epc = scSummary.find((v) => v.vertical === "Infra & EPC Contractors");
   const apparel = scSummary.find((v) => v.vertical === "Apparel & Textiles");
@@ -51,24 +47,24 @@ function renderTopMetrics() {
   document.getElementById("badge-comps").textContent = SCREENER.companies.length;
   document.getElementById("prov-date").textContent = `Scraped: ${m.scraped_at}`;
   document.getElementById("prov-summary").textContent =
-    `${m.tape_count.toLocaleString("en-IN")} CRISIL actions (${m.date_from} – ${m.date_to}) · ${m.deep_parsed_count} deep-parsed rationales (${m.stressed_count} stressed) · ${SCREENER.companies.length} NSE/BSE listed comps`;
+    `${SCREENER.companies.length} NSE/BSE listed comps · ${m.tape_count.toLocaleString("en-IN")} CRISIL actions (${m.date_from} – ${m.date_to}) · ${m.stressed_count} operating firms from ${m.deep_parsed_count} stress-flagged rationales parsed`;
 
-  // KPI #1: INC Opacity (Lead Finding!)
-  document.getElementById("kpi-inc").textContent = `${m.inc_pct}%`;
-  document.getElementById("kpi-inc-sub").textContent =
-    `${m.inc_count.toLocaleString("en-IN")} of ${m.tape_count.toLocaleString("en-IN")} actions are INC (Food/Agro: ${DIST.macro_tape.inc_by_vertical["Food & Agro Processing"] || 0}, Metals: ${DIST.macro_tape.inc_by_vertical["Metals & Steel"] || 0})`;
-
-  // KPI #2: Deep-parsed sample
-  document.getElementById("kpi-sample").textContent = `${m.stressed_count} of ${m.deep_parsed_count}`;
-  document.getElementById("kpi-sample-sub").textContent =
-    `Deep-parsed from 3,500 tape · ${fmtCr(m.total_stressed_debt_cr)} aggregate rated debt (38 Dwn, 19 Neg, 1 Def)`;
-
-  // KPI #3: Listed EPC Debtor Days
+  // KPI #1: Listed EPC Debtor Days Stretch (Lead Finding!)
   if (epc) {
     document.getElementById("kpi-epc").textContent = `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d`;
     document.getElementById("kpi-epc-sub").textContent =
-      `+${(epc.median_debtor_fy26 - epc.median_debtor_fy24).toFixed(1)}d median stretch across all ${epc.count} listed Infra/EPC peers`;
+      `+${(epc.median_debtor_fy26 - epc.median_debtor_fy24).toFixed(1)}d median stretch across all ${epc.count} listed Indian Infra/EPC peers`;
   }
+
+  // KPI #2: INC Stale Surveillance Share
+  document.getElementById("kpi-inc").textContent = `${m.inc_pct}%`;
+  document.getElementById("kpi-inc-sub").textContent =
+    `${m.inc_count.toLocaleString("en-IN")} of ${m.tape_count.toLocaleString("en-IN")} actions: issuer stopped cooperating; last rating stale (Food/Agro: ${DIST.macro_tape.inc_by_vertical["Food & Agro Processing"] || 0}, Metals: ${DIST.macro_tape.inc_by_vertical["Metals & Steel"] || 0})`;
+
+  // KPI #3: Targeted Stress-Flagged Sample (never imply 58/65 is a distress rate!)
+  document.getElementById("kpi-sample").textContent = `n = ${m.stressed_count}`;
+  document.getElementById("kpi-sample-sub").textContent =
+    `Operating firms from ${m.deep_parsed_count} stress-flagged rationales parsed (targeted filter, not a distress rate · ${fmtCr(m.total_stressed_debt_cr)} rated debt)`;
 
   // KPI #4: Live P/E Spread
   if (topPE && lowPE) {
@@ -78,52 +74,37 @@ function renderTopMetrics() {
   }
 
   document.getElementById("verdict-text").innerHTML = `
-    <strong>More than half of India’s Q4 2026 CRISIL SME universe is effectively unrated:</strong>
-    <strong>${m.inc_count.toLocaleString("en-IN")} of ${m.tape_count.toLocaleString("en-IN")} rating actions (${m.inc_pct}%)</strong> are <em>Issuer Not Cooperating (INC)</em> due to insufficient information — concentrated in Food &amp; Agro (<strong>${DIST.macro_tape.inc_by_vertical["Food & Agro Processing"] || 0}</strong>) and Metals &amp; Steel (<strong>${DIST.macro_tape.inc_by_vertical["Metals & Steel"] || 0}</strong>), compared with ${upg} upgrades and ${stressTape} explicit negative/downgrade/default actions.
-    At the same time, across our 32 NSE/BSE-listed vertical barometers, <strong>every listed Infra/EPC contractor stretched Debtor Days in FY26</strong> (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "—"}</strong>), while listed <strong>Apparel Exporters (${apparel ? apparel.median_pe + "x" : "—"} P/E)</strong> trade at over 4× Infra/EPC multiples.
+    <strong>Lead Signal — Working-Capital Stretch Meets Stale Credit Surveillance:</strong>
+    Across all 6 major NSE/BSE-listed Indian <strong>Infra &amp; EPC contractors</strong>, <strong>every single company stretched Debtor Days in FY26</strong> (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "52.5d → 85.0d"}</strong>, <strong>+32.5 days</strong>), compressing listed EPC valuations to <strong>${epc ? epc.median_pe + "x" : "9.4x"} P/E</strong> vs. <strong>${apparel ? apparel.median_pe + "x" : "41.6x"} P/E</strong> for Apparel Exporters.
+    Simultaneously, across <strong>${m.tape_count.toLocaleString("en-IN")} public CRISIL rating actions</strong> in India’s rated mid-market and SME universe, <strong>${m.inc_count.toLocaleString("en-IN")} (${m.inc_pct}%)</strong> carry <em>Issuer Not Cooperating (INC)</em> tags — meaning the issuer stopped sharing financial updates for surveillance so the last published rating is stale, forcing lenders to rely on primary cash-flow underwriting rather than agency ratings.
   `;
 }
 
 function renderPulseTab() {
-  const acts = DIST.macro_tape.action_counts;
-  const compLabels = ["INC (Unrated / Non-Coop.)", "Reaffirmed", "Assigned", "Upgraded", "Downgraded / Neg / Def", "Other / Withdrawn"];
-  const compVals = [
-    acts.INC || 0,
-    acts.Reaffirmed || 0,
-    acts.Assigned || 0,
-    acts.Upgraded || 0,
-    (acts.Downgraded || 0) + (acts["Negative Outlook"] || 0) + (acts.Default || 0),
-    (acts.Other || 0) + (acts.Withdrawn || 0),
-  ];
-  const compColors = ["#d97706", "#1d4ed8", "#64748b", "#0f766e", "#b91c1c", "#cbd5e1"];
-
-  if (CHARTS.comp) CHARTS.comp.destroy();
-  CHARTS.comp = new Chart(document.getElementById("tapeCompositionChart").getContext("2d"), {
+  // Chart 1 (Lead): Listed Sector Median Debtor Days (FY24 vs FY26)
+  const nonNbfc = SCREENER.vertical_summary.filter((v) => !v.vertical.includes("NBFC"));
+  if (CHARTS.pulseDebtor) CHARTS.pulseDebtor.destroy();
+  CHARTS.pulseDebtor = new Chart(document.getElementById("pulseDebtorChart").getContext("2d"), {
     type: "bar",
     data: {
-      labels: compLabels,
-      datasets: [{ data: compVals, backgroundColor: compColors, borderRadius: 4 }],
+      labels: nonNbfc.map((v) => v.vertical.replace(" Processing", "").replace(" Contractors", "")),
+      datasets: [
+        { label: "FY24 Median Debtor Days", data: nonNbfc.map((v) => v.median_debtor_fy24), backgroundColor: "#94a3b8", borderRadius: 4 },
+        { label: "FY26 Median Debtor Days", data: nonNbfc.map((v) => v.median_debtor_fy26), backgroundColor: "#b91c1c", borderRadius: 4 },
+      ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      indexAxis: "y",
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (c) => `${c.raw.toLocaleString("en-IN")} actions (${((c.raw / DIST.meta.tape_count) * 100).toFixed(1)}%)`,
-          },
-        },
-      },
+      plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
       scales: {
-        x: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } } },
-        y: { grid: { display: false }, ticks: { font: { size: 11.5, weight: "600" } } },
+        y: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 }, callback: (v) => `${v}d` } },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
       },
     },
   });
 
-  // INC by Vertical (elevated to Tab 1!)
+  // Chart 2: INC by Industrial Vertical
   const incEntries = Object.entries(DIST.macro_tape.inc_by_vertical || {}).sort((a, b) => b[1] - a[1]);
   if (CHARTS.incVert) CHARTS.incVert.destroy();
   CHARTS.incVert = new Chart(document.getElementById("incVerticalChart").getContext("2d"), {
@@ -172,27 +153,107 @@ function renderPulseTab() {
     })
     .join("");
 
-  // Weekly Tape Chart
+  // FIX 5: Weekly & Cumulative INC Share (%) instead of raw batch-publishing count spikes
   const wk = DIST.macro_tape.weekly_trend;
+  let cumInc = 0;
+  let cumTot = 0;
+  const wkShare = [];
+  const cumShare = [];
+  wk.forEach((w) => {
+    cumInc += w.inc;
+    cumTot += w.total;
+    wkShare.push(Number(((w.inc / w.total) * 100).toFixed(1)));
+    cumShare.push(Number(((cumInc / cumTot) * 100).toFixed(1)));
+  });
+
   if (CHARTS.weekly) CHARTS.weekly.destroy();
   CHARTS.weekly = new Chart(document.getElementById("weeklyTapeChart").getContext("2d"), {
     type: "bar",
     data: {
       labels: wk.map((w) => `Wk ${w.week.slice(5)}`),
       datasets: [
-        { label: "INC (Non-Cooperating)", data: wk.map((w) => w.inc), backgroundColor: "#d97706", borderRadius: 4 },
-        { label: "Reaffirmed", data: wk.map((w) => w.reaffirmed), backgroundColor: "#1d4ed8", borderRadius: 4 },
-        { label: "Upgraded", data: wk.map((w) => w.upgraded), backgroundColor: "#0f766e", borderRadius: 4 },
-        { label: "Downgraded + Default", data: wk.map((w) => w.downgraded + w.default), backgroundColor: "#b91c1c", borderRadius: 4 },
+        {
+          type: "bar",
+          label: "Weekly INC Share (%)",
+          data: wkShare,
+          backgroundColor: "rgba(217, 119, 6, 0.35)",
+          borderColor: "#d97706",
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          type: "line",
+          label: "Cumulative INC Share (%)",
+          data: cumShare,
+          borderColor: "#0f2942",
+          backgroundColor: "#0f2942",
+          borderWidth: 2.5,
+          pointRadius: 3.5,
+          tension: 0.2,
+        },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+      plugins: {
+        legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            afterBody: (items) => {
+              const w = wk[items[0].dataIndex];
+              return `Batch volume: ${w.inc} INC of ${w.total} published actions (publication timing)`;
+            },
+          },
+        },
+      },
       scales: {
-        y: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } } },
+        y: {
+          beginAtZero: true,
+          max: 80,
+          grid: { color: "#eceae3" },
+          ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 }, callback: (v) => `${v}%` },
+        },
         x: { grid: { display: false }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 10.5 } } },
+      },
+    },
+  });
+
+  // Full Q4 Tape Composition
+  const acts = DIST.macro_tape.action_counts;
+  const compLabels = ["INC (Stale Surveillance)", "Reaffirmed", "Assigned", "Upgraded", "Downgraded / Neg / Def", "Other / Withdrawn"];
+  const compVals = [
+    acts.INC || 0,
+    acts.Reaffirmed || 0,
+    acts.Assigned || 0,
+    acts.Upgraded || 0,
+    (acts.Downgraded || 0) + (acts["Negative Outlook"] || 0) + (acts.Default || 0),
+    (acts.Other || 0) + (acts.Withdrawn || 0),
+  ];
+  const compColors = ["#d97706", "#1d4ed8", "#64748b", "#0f766e", "#b91c1c", "#cbd5e1"];
+
+  if (CHARTS.comp) CHARTS.comp.destroy();
+  CHARTS.comp = new Chart(document.getElementById("tapeCompositionChart").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: compLabels,
+      datasets: [{ data: compVals, backgroundColor: compColors, borderRadius: 4 }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: "y",
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `${c.raw.toLocaleString("en-IN")} actions (${((c.raw / DIST.meta.tape_count) * 100).toFixed(1)}%)`,
+          },
+        },
+      },
+      scales: {
+        x: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 11.2, weight: "600" } } },
       },
     },
   });
@@ -256,13 +317,50 @@ function renderDistributionsTab() {
 
   const totDebt = filtered.reduce((a, r) => a + (r.bank_facilities_cr || 0), 0);
   document.getElementById("dist-count-label").textContent =
-    `Active anonymized slice: n = ${filtered.length} of 58 stressed (from 65 deep-parsed / 3,500 CRISIL actions) · ${fmtCr(totDebt)} aggregate rated debt · Zero SME names`;
+    `Active anonymized slice: n = ${filtered.length} of 58 operating firms (from 65 stress-flagged rationales parsed out of 3,500 CRISIL actions) · ${fmtCr(totDebt)} rated debt · Zero names`;
 
   const facBands = aggregateRecords(filtered, (r) => r.facility_band, ["< ₹25 Cr", "₹25–100 Cr", "₹100–500 Cr", "> ₹500 Cr"]);
   const revBands = aggregateRecords(filtered, (r) => r.rev_band, ["< ₹50 Cr", "₹50–200 Cr", "₹200–500 Cr", "> ₹500 Cr"]);
   const byVert = aggregateRecords(filtered, (r) => r.vertical);
 
-  // Chart 1: Facility Size Band (Count vs Rated Debt)
+  // FIX 6: Vertical Distribution Bar Chart using exact {label, count} fields (26, 10, 9, 6, 4, 3)
+  if (CHARTS.vertDist) CHARTS.vertDist.destroy();
+  CHARTS.vertDist = new Chart(document.getElementById("verticalDistChart").getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: byVert.map((v) => `${v.label} (${v.pct}%)`),
+      datasets: [
+        {
+          label: "Stress-Flagged Operating Firms (n)",
+          data: byVert.map((v) => v.count),
+          backgroundColor: "#0f2942",
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: "y",
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => {
+              const v = byVert[c.dataIndex];
+              return `${v.count} firms (${v.pct}%) · Rated debt: ${fmtCr(v.debt)}`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: { beginAtZero: true, grid: { color: "#eceae3" }, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 11.2, weight: "600" } } },
+      },
+    },
+  });
+
+  // Chart 2: Facility Size Band (Count vs Rated Debt)
   if (CHARTS.sizeBand) CHARTS.sizeBand.destroy();
   CHARTS.sizeBand = new Chart(document.getElementById("sizeBandChart").getContext("2d"), {
     type: "bar",
@@ -285,7 +383,7 @@ function renderDistributionsTab() {
     },
   });
 
-  // Chart 2: Stress Drivers
+  // Chart 3: Stress Drivers
   const dCounts = {};
   filtered.forEach((r) => (r.stress_tags || []).forEach((t) => { dCounts[t] = (dCounts[t] || 0) + 1; }));
   const sortedDrivers = Object.entries(dCounts).sort((a, b) => b[1] - a[1]);
@@ -516,7 +614,7 @@ function renderMethodTab() {
     type: "bar",
     data: {
       labels: rBuckets.map((b) => `${b.label} (${b.pct}%)`),
-      datasets: [{ label: "Stressed Operating Companies (n)", data: rBuckets.map((b) => b.count), backgroundColor: "#b91c1c", borderRadius: 4 }],
+      datasets: [{ label: "Stress-Flagged Operating Companies (n)", data: rBuckets.map((b) => b.count), backgroundColor: "#b91c1c", borderRadius: 4 }],
     },
     options: {
       responsive: true,

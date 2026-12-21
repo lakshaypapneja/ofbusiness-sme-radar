@@ -1,11 +1,11 @@
-# India SME Credit Opacity & Sector Working-Capital Radar (Q4 2026)
+# India Rated Mid-Market & SME Working-Capital & Credit Surveillance Radar (Q4 2026)
 
-An independent public-data study combining **3,500 live Q4 2026 CRISIL rating actions** (`Nov 4 – Dec 17, 2026`), **anonymized distributions across 65 deep-parsed rationales (58 stressed)**, and **32 NSE/BSE-listed Indian sector comparables** from Screener.in.
+An independent public-data study combining **32 NSE/BSE-listed Indian sector comparables** (Screener.in, FY24–FY26) with **3,500 live Q4 2026 CRISIL rating actions** (`Nov 4 – Dec 17, 2026`) and **anonymized distributions across 58 stress-flagged operating companies** (from 65 stress-flagged rationales parsed).
 
 ## Headline Findings
-- **54.2% INC Opacity (`1,898 / 3,500`):** More than half of India’s Q4 2026 CRISIL SME rating tape is *Issuer Not Cooperating (INC)* due to insufficient information — effectively unrated for external lenders (concentrated in Food & Agro `105` and Metals & Steel `35`).
-- **Anonymized Stress Distributions (`65` deep-parsed of `3,500`; `58` stressed):** Cut strictly to distributions by vertical, rating action (`38` Downgraded, `19` Negative Outlook, `1` Default), bank facility size band (`<₹25 Cr`, `₹25–100 Cr`, `₹100–500 Cr`, `>₹500 Cr`), revenue band, and state — **zero individual unlisted SMEs are named in public** so market-wide CRISIL actions are never conflated with any private NBFC borrower book.
-- **Listed Working-Capital & Valuation Pulse (`32` NSE/BSE peers):** All 6 listed Infra/EPC peers stretched Debtor Days in FY26 (median `52.5d → 85.0d`), while listed Apparel Exporters trade at `41.6x` median P/E vs. Metals (`25.6x`), Chemicals (`24.4x`), and Infra/EPC (`9.4x`).
+- **Listed Infra/EPC Debtor-Day Stretch (Lead Signal):** Every single one of the 6 major listed Indian Infra/EPC peers stretched Debtor Days in FY26, pushing the sector median from **`52.5d → 85.0d` (`+32.5 days`)** while public EPC multiples sit at `9.4x` P/E vs. `41.6x` P/E for Apparel Exporters.
+- **54.2% Stale Surveillance (`1,898 / 3,500` CRISIL INC):** *Issuer Not Cooperating (INC)* means the issuer stopped sharing financial updates with CRISIL for surveillance, leaving the last published rating stale rather than proving uncreditworthiness. Weekly count swings (`136 → 532 → 136`) reflect CRISIL’s batch publication schedule, so the dashboard plots weekly and cumulative INC share (%).
+- **Targeted Stress-Flagged Filter (`n = 58` operating firms from `65` parsed):** We specifically parsed the 65 rationales that flagged stress in the 3,500-action tape, of which 58 were non-financial operating companies (`38` Downgraded, `19` Negative Outlook, `1` Default; targeted filter, not a distress rate). All stress analytics are strictly anonymized distributions across rated **mid-market and SME** issuers (zero individual unlisted names published).
 
 ---
-*Built independently by Lakshay Papneja (`lakshaypapneja.me`) from public CRISIL Ratings & Screener.in data.*
+*Built independently by Lakshay Papneja (`lakshaypapneja6@gmail.com` · `lakshaypapneja.me`) from public CRISIL Ratings & Screener.in data.*
