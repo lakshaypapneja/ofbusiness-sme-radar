@@ -136,7 +136,7 @@ def main():
             "by_vertical": agg_group(anon_stress, lambda r: r["vertical"]),
             "by_facility_band": agg_group(anon_stress, lambda r: r["facility_band"], ["< ₹25 Cr", "₹25–100 Cr", "₹100–500 Cr", "> ₹500 Cr"]),
             "by_revenue_band": agg_group(anon_stress, lambda r: r["rev_band"], ["< ₹50 Cr", "₹50–200 Cr", "₹200–500 Cr", "> ₹500 Cr"]),
-            "by_rating_bucket": agg_group(anon_stress, lambda r: r["rating_bucket"], ["BBB", "BB", "B / C", "D (Default)", "Other"]),
+            "by_rating_bucket": agg_group(anon_stress, lambda r: r["rating_bucket"], ["A", "BBB", "BB", "B / C", "D (Default)"]),
             "by_state": agg_group([r for r in anon_stress if r["state"] != "Pan-India / Unspecified"], lambda r: r["state"]),
             "by_driver": by_driver,
         },

@@ -26,7 +26,7 @@ const median = (arr) => {
 };
 
 const VERTICAL_READ = {
-  "Infra & EPC Contractors": "Complete listed peer set (6 of 6 on Screener.in) widened Debtor Days (52.5d → 85.0d, +32.5d); CRISIL stress counts track a separate issuer population.",
+  "Infra & EPC Contractors": "Complete listed peer set (6 of 6 on Screener.in): DSO 52.5d → 85.0d (+32.5d) as aggregate receivables grew +22% (₹7,760→9,455 Cr) on revenue −14% (PNC exception: rec −7%, rev −38%). CRISIL counts are a separate population.",
   "Apparel & Textiles": "Highest public P/E multiple (41.6x); stable receivable cycles across listed exporters.",
   "Food & Agro Processing": "105 of the 197 name-classified INC actions (1,701 unclassified) alongside long 171-day cash conversion cycles.",
   "Chemicals & Polymers": "High-margin specialty producers (13% OPM) trade at ~24.4x P/E with 67-day debtor cycles.",
@@ -49,11 +49,11 @@ function renderTopMetrics() {
   document.getElementById("prov-summary").textContent =
     `${SCREENER.companies.length} NSE/BSE listed comps · ${m.tape_count.toLocaleString("en-IN")} CRISIL actions (${m.date_from} – ${m.date_to}) · ${m.stressed_count} operating firms from ${m.deep_parsed_count} stress-flagged rationales parsed`;
 
-  // KPI #1: Listed EPC Debtor Days Stretch (Lead Finding — 6 of 6 complete listed peer set!)
+  // KPI #1: Listed EPC Debtor Days Stretch (Lead Finding — 6 of 6 complete listed peer set + receivables vs revenue!)
   if (epc) {
     document.getElementById("kpi-epc").textContent = `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d`;
     document.getElementById("kpi-epc-sub").textContent =
-      `+${(epc.median_debtor_fy26 - epc.median_debtor_fy24).toFixed(1)}d median stretch across all ${epc.count} of ${epc.count} tracked listed Infra/EPC peers (100% of peer set · Screener.in)`;
+      `All ${epc.count} of ${epc.count} listed EPC peers (Screener.in) · Agg. receivables +22% (₹7,760→9,455 Cr) on rev −14% (PNC exc.: rec −7%)`;
   }
 
   // KPI #2: INC Stale Surveillance Share
@@ -76,8 +76,8 @@ function renderTopMetrics() {
 
   document.getElementById("verdict-text").innerHTML = `
     <strong>Lead Signal — Working-Capital Stretch Meets Stale Credit Surveillance (Two Separate Public Populations):</strong>
-    On <strong>Screener.in</strong>, <strong>all 6 of 6 tracked NSE/BSE-listed Indian Infra &amp; EPC peers (complete coverage of the vertical’s listed peer set)</strong> stretched Debtor Days in FY26 (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "52.5d → 85.0d"}</strong>, <strong>+32.5 days</strong>), compressing listed EPC valuations to <strong>${epc ? epc.median_pe + "x" : "9.4x"} P/E</strong> vs. <strong>${apparel ? apparel.median_pe + "x" : "41.6x"} P/E</strong> for Apparel Exporters.
-    Separately, across <strong>${m.tape_count.toLocaleString("en-IN")} public CRISIL rating actions</strong> in India’s rated mid-market and SME universe (a distinct issuer population), <strong>${m.inc_count.toLocaleString("en-IN")} (${m.inc_pct}%)</strong> carry <em>Issuer Not Cooperating (INC)</em> tags — meaning the issuer stopped sharing financial updates for surveillance so the last published rating is stale, forcing lenders to rely on primary cash-flow underwriting rather than agency ratings.
+    On <strong>Screener.in</strong>, <strong>all 6 of 6 tracked NSE/BSE-listed Indian Infra &amp; EPC peers (100% of the vertical’s listed peer set)</strong> stretched Debtor Days in FY26 (median <strong>${epc ? `${epc.median_debtor_fy24}d → ${epc.median_debtor_fy26}d` : "52.5d → 85.0d"}</strong>, <strong>+32.5 days</strong>). Even with 5 of 6 shrinking revenue (KNR −39%, PNC −38%, DBL −25%; FY26 YoY median −13.4%), <strong>aggregate implied receivables rose +22% (₹7,760 Cr → ₹9,455 Cr) on revenue down −14%</strong> — with PNC the exception (receivables −7%, DSO up as revenue fell faster).
+    Separately, across <strong>${m.tape_count.toLocaleString("en-IN")} public CRISIL rating actions</strong> in India’s rated mid-market and SME universe (a distinct issuer population), <strong>${m.inc_count.toLocaleString("en-IN")} (${m.inc_pct}%)</strong> carry <em>Issuer Not Cooperating (INC)</em> tags — meaning the issuer stopped sharing financial updates for surveillance so the last published rating is stale.
   `;
 }
 
